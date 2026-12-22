@@ -1,0 +1,1119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Nélida 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --purple: #7e22ce;
+    --light: #dab3ff;
+    --dark: #100719;
+    --paper: #f3e7fa;
+}
+
+body {
+    background: radial-gradient(circle at 50% 0%, #3b1760, #150822 50%, #050208);
+    color: #eadcf8;
+    font: 19px/1.7 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .firma {
+    font-family: 'Dancing Script', cursive;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* FONDO DE LIRIOS */
+
+.lirios {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.lirios svg {
+    position: absolute;
+    width: var(--s);
+    opacity: var(--o);
+    filter: drop-shadow(0 0 14px #a855f777);
+    animation: mecer 7s ease-in-out infinite alternate;
+}
+
+@keyframes mecer {
+    from { transform: rotate(-7deg); }
+    to { transform: rotate(7deg); }
+}
+
+/* PETALOS */
+
+.petalo {
+    position: fixed;
+    top: -30px;
+    width: 11px;
+    height: 17px;
+    background: linear-gradient(#e9c8ff, #8b3fd1);
+    border-radius: 80% 0;
+    pointer-events: none;
+    z-index: 5;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to {
+        transform: translate(80px, 110vh) rotate(540deg);
+    }
+}
+
+/* CORAZONES */
+
+.corazon {
+    position: fixed;
+    bottom: -35px;
+    pointer-events: none;
+    z-index: 10;
+    animation: subir linear forwards;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CONTENEDOR */
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* BOTONES */
+
+.btn {
+    display: block;
+    margin: 25px auto;
+    background: linear-gradient(135deg, #7e22ce, #4c1d95);
+    color: white;
+    border: 1px solid #c084fc;
+    border-radius: 30px;
+    padding: 12px 30px;
+    box-shadow: 0 0 22px #9333ea77;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #c084fc99;
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.portada h1 {
+    font-size: clamp(48px, 9vw, 85px);
+    line-height: 1.2;
+    color: #dab3ff;
+    text-shadow: 0 0 30px #a855f7aa;
+}
+
+.portada p {
+    color: #c9a9df;
+    font-style: italic;
+    max-width: 550px;
+    margin-top: 20px;
+}
+
+.flor {
+    font-size: 65px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px #c084fc);
+    animation: flotar 3s ease-in-out infinite alternate;
+}
+
+@keyframes flotar {
+    to { transform: translateY(-12px); }
+}
+
+/* SECCIONES */
+
+.seccion {
+    padding: 65px 0;
+    scroll-margin-top: 25px;
+}
+
+.seccion h2 {
+    text-align: center;
+    font-size: 42px;
+    color: #dab3ff;
+    margin-bottom: 10px;
+}
+
+.sub {
+    text-align: center;
+    color: #b79acb;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+/* GALERIA */
+
+.collage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.photo {
+    position: relative;
+    background: #f3eafb;
+    color: #2b123f;
+    padding: 9px 9px 7px;
+    border: 0;
+    box-shadow: 0 8px 20px #000a;
+    transform: rotate(-3deg);
+    transition: .4s;
+    opacity: 0;
+    translate: 0 35px;
+}
+
+.photo.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.photo:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.photo:hover {
+    transform: rotate(0) scale(1.06);
+    box-shadow: 0 0 28px #a855f7aa;
+}
+
+.photo::before {
+    content: "";
+    position: absolute;
+    width: 65px;
+    height: 20px;
+    top: -10px;
+    left: calc(50% - 32px);
+    background: #a855f799;
+    rotate: -4deg;
+    z-index: 2;
+}
+
+.marco {
+    display: grid;
+    place-items: center;
+    height: 190px;
+    background: linear-gradient(#4c1d95, #160a24);
+    overflow: hidden;
+}
+
+.marco img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto-error {
+    color: #e9d5ff;
+    font-size: 38px;
+}
+
+.photo span {
+    display: block;
+    font: 600 19px 'Dancing Script', cursive;
+    padding-top: 7px;
+}
+
+/* CONTADOR */
+
+.contador {
+    background: linear-gradient(135deg, #301347, #160a24);
+    border: 1px solid #8b5bb2;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px #7e22ce33;
+}
+
+.numero {
+    font-family: 'Dancing Script', cursive;
+    font-size: 65px;
+    color: #dab3ff;
+    line-height: 1.3;
+}
+
+.contador p {
+    color: #c9a9df;
+}
+
+/* CARTA */
+
+.letter {
+    background: linear-gradient(160deg, #f6eafa, #e9d5f5);
+    color: #432452;
+    border-radius: 8px;
+    padding: 35px;
+    box-shadow: 0 10px 35px #0007;
+    animation: abrir .8s ease;
+    line-height: 2;
+}
+
+.letter[hidden] {
+    display: none;
+}
+
+.letter h2 {
+    color: #773c91;
+    text-align: left;
+    margin-top: 0;
+}
+
+.letter p {
+    margin-bottom: 17px;
+}
+
+.firma {
+    text-align: right;
+    font-size: 28px;
+    color: #773c91;
+}
+
+@keyframes abrir {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FRASES */
+
+.razon {
+    display: block;
+    min-height: 65px;
+    text-align: center;
+    font-style: italic;
+    font-size: 23px;
+    color: #f0d9ff;
+}
+
+/* SORPRESA */
+
+.sorpresa {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.mensaje-sorpresa {
+    display: none;
+    background: #f3e7fa;
+    color: #432452;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 20px;
+    animation: aparecer .8s ease;
+    line-height: 1.9;
+}
+
+.mensaje-sorpresa h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #773c91;
+}
+
+.mensaje-sorpresa.mostrar {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CONFETI */
+
+.confeti {
+    position: fixed;
+    top: -20px;
+    z-index: 20;
+    pointer-events: none;
+    animation: confetiCaer linear forwards;
+}
+
+@keyframes confetiCaer {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* VISOR DE FOTOS */
+
+dialog {
+    margin: auto;
+    background: #160a24;
+    border: 1px solid #c084fc;
+    border-radius: 15px;
+    padding: 18px;
+    color: #eadcf8;
+    text-align: center;
+    width: min(90%, 480px);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 40px #000;
+}
+
+dialog::backdrop {
+    background: #000d;
+    backdrop-filter: blur(5px);
+}
+
+dialog img {
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+dialog h3 {
+    font-size: 27px;
+    color: #dab3ff;
+    margin-top: 10px;
+}
+
+dialog p {
+    margin-top: 10px;
+    color: #eadcf8;
+    font-style: italic;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 0;
+    color: #a887c2;
+}
+
+/* MOVIL */
+
+@media(max-width: 600px) {
+    .container {
+        padding: 18px;
+    }
+
+    .collage {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .marco {
+        height: 145px;
+    }
+
+    .letter {
+        padding: 22px;
+    }
+
+    .seccion h2 {
+        font-size: 35px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LIRIOS DECORATIVOS -->
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+    <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
+        <stop stop-color="#f5e1ff"/>
+        <stop offset=".45" stop-color="#a855f7"/>
+        <stop offset="1" stop-color="#3b0764"/>
+    </linearGradient>
+
+    <g id="petalo">
+        <path d="M100 100C65 75 70 35 100 5C130 35 135 75 100 100Z" fill="url(#g)"/>
+        <path d="M100 95Q96 55 100 18" stroke="#f3d9ff" fill="none"/>
+    </g>
+
+    <symbol id="lirio" viewBox="0 0 200 200">
+        <use href="#petalo"/>
+        <use href="#petalo" transform="rotate(60 100 100)"/>
+        <use href="#petalo" transform="rotate(120 100 100)"/>
+        <use href="#petalo" transform="rotate(180 100 100)"/>
+        <use href="#petalo" transform="rotate(240 100 100)"/>
+        <use href="#petalo" transform="rotate(300 100 100)"/>
+    </symbol>
+</defs>
+</svg>
+
+<div class="lirios" aria-hidden="true">
+    <svg style="--s:260px;--o:.65;top:-50px;left:-70px"><use href="#lirio"/></svg>
+    <svg style="--s:170px;--o:.5;top:20%;right:-40px"><use href="#lirio"/></svg>
+    <svg style="--s:130px;--o:.4;top:55%;left:1%"><use href="#lirio"/></svg>
+    <svg style="--s:290px;--o:.6;bottom:-80px;right:-70px"><use href="#lirio"/></svg>
+    <svg style="--s:180px;--o:.5;bottom:4%;left:-40px"><use href="#lirio"/></svg>
+</div>
+
+<main class="container">
+
+<!-- 1. PORTADA -->
+
+<section class="portada" id="inicio">
+
+    <div class="flor">❀</div>
+
+    <h1>Solo tu... Nélida 💜</h1>
+
+    <p>
+        Todo paso de una forma q aun
+        no comprendo pero se
+        que esto me gusta y quiero cuidarlo.
+    </p>
+
+    <button class="btn" onclick="irAGaleria()">
+        Neli abre esto kkjjks 💌
+    </button>
+
+    <p>Con cariño, para ti ♡</p>
+
+</section>
+
+<!-- 2. GALERÍA -->
+
+<section class="seccion" id="galeria">
+
+    <h2>Amo tu sonrisa</h2>
+
+    <p class="sub">
+        Algunos momentos que merecen quedarse para siempre.
+        Toca una d nuestras fotos...
+    </p>
+
+    <div class="collage" id="collage"></div>
+
+</section>
+
+<!-- 3. CONTADOR -->
+
+<section class="seccion">
+
+    <h2>Bno espero q te guste ♡</h2>
+
+
+</section>
+
+<!-- 4. CARTA -->
+
+<section class="seccion" id="seccionCarta">
+
+    <h2>Queria decirte q</h2>
+
+    <p class="sub">
+        Hay cosas que merecen escribirse...
+    </p>
+
+    <button class="btn" id="abrir">
+        Abrir mi carta 💌
+    </button>
+
+    <article class="letter" id="carta" hidden>
+
+        <h2>Querida Nélida...</h2>
+
+        <p>
+            Me pediste una carta de una forma
+            que solo tu harias
+            bno y eso es lo q mas me gusta
+            sentir tu forma de ser me hace sentir calido
+        </p>
+
+        <p>
+            Las cosas pasan y me gusta
+            el tiempo q tengo contigo las llamdas
+            y conocerte aun mas
+            y claro nos estamos conociendo aun
+        </p>
+
+        <p>
+            Me gustas y aun q no sea una relacion
+            pero tenemos algo Y
+            para mi kjakjsksss no se te quiero
+            me importa tanto y mas cm una relacion
+        </p>
+
+        <p>
+            No todos los dias simepre son buenos
+            pero pasan cosas muy divertidas
+            y bno lo importante es
+            cuidarlo
+        </p>
+
+        <p>
+            gracias por ser tu tu forma de ser es unica
+            pero tambien es muy notoria
+            solo me encanta eso es lo unico q nesesito
+            tqm
+        </p>
+
+        <p>
+            Aun q realmente no encuentro bien las palabras
+            que deberian de salir de mi boca
+            o del teclado y dedos Bno
+            pienso q mi punto no es desacertado..
+        </p>
+
+        <p class="firma">
+            Con mucho cariño,<br>
+            Alguien q te quiere...... 💜
+        </p>
+
+    </article>
+
+</section>
+
+<!-- 5. FRASES -->
+
+<section class="seccion">
+
+    <h2>Pequeñas razones ♡</h2>
+
+    <span class="razon" id="razon">
+        Hay algo que me gusta de ti...
+    </span>
+
+    <button class="btn" id="otra">
+        Descubrir ✨
+    </button>
+
+</section>
+
+<!-- 6. SORPRESA -->
+
+<section class="seccion sorpresa">
+
+    <h2>Y todavía hay algo más...</h2>
+
+    <p class="sub">
+        No abras esto si no quieres una pequeña sorpresa.
+    </p>
+
+    <button class="btn" id="sorpresa">
+        Tengo algo para ti 🎁
+    </button>
+
+    <div class="mensaje-sorpresa" id="mensajeSorpresa">
+
+        <h3>¡Sorpresa :0000000000 💜</h3>
+
+        <p>
+            Si llegaste hasta aqui, quiero que recuerdes
+            que eres alguien muy especial.
+        </p>
+
+        <p>
+            Ojala aun podemos seguir crando moomentos
+            tan bonitos risas y recuerdos q algun dia
+            se puedan recordar mas
+        </p>
+
+        <h3>Gracias por existir. ♡</h3>
+
+    </div>
+
+</section>
+
+<div class="quote" style="text-align:center;padding:35px;font-family:'Dancing Script';font-size:30px;color:#dab3ff">
+    "Entre tantas casualidades,<br>
+    qué bonito coincidir contigo."
+</div>
+
+<footer>
+    Hecho con cariño, para ti....... 💜
+</footer>
+
+</main>
+
+<!-- VISOR DE FOTOGRAFÍAS -->
+
+<dialog id="visor">
+
+    <button class="btn" onclick="cerrarVisor()">
+        Cerrar ✕
+    </button>
+
+    <img id="grande" alt="Recuerdo especial">
+
+    <h3 id="pie"></h3>
+
+    <p id="mensajeFoto"></p>
+
+</dialog>
+
+<script>
+
+// FUNCION PARA BUSCAR ELEMENTOS
+
+const $ = id => document.getElementById(id);
+
+
+// CONFIGURACIÓN PERSONALIZABLE
+
+// Cambia esta fecha por la fecha real.
+// Formato: AÑO-MES-DÍA
+const FECHA_INICIO = "2026-01-01";
+
+
+// FOTOGRAFÍAS Y DEDICATORIAS
+
+const recuerdos = [
+    {
+        foto: "foto1.jpeg",
+        titulo: "Un momento bonito ♡",
+        mensaje: "Me encanta guardar momentos como este. Cada recuerdo tiene algo especial."
+    },
+    {
+        foto: "foto2.jpeg",
+        titulo: "Una sonrisa especial",
+        mensaje: "Por que enrealidad me gusta tu sonrisa."
+    },
+    {
+        foto: "foto3.jpeg",
+        titulo: "De esos días...",
+        mensaje: "Hay momentos sencillos que terminan significando muchísimo."
+    },
+    {
+        foto: "foto4.jpeg",
+        titulo: "Un recuerdo más ♡",
+        mensaje: "Me gusta saber de ti y entender mas."
+    },
+    {
+        foto: "foto5.jpeg",
+        titulo: "Esto es lindo",
+        mensaje: "Son esos pequeños momentos donde apreciar las cosas del día."
+    },
+    {
+        foto: "foto6.jpeg",
+        titulo: "Y los que faltan...",
+        mensaje: "Espero que todavía nos queden muchos recuerdos bonitos por crear."
+    }
+];
+
+
+// CREAR GALERÍA
+
+recuerdos.forEach((r, i) => {
+
+    const b = document.createElement("button");
+    b.className = "photo";
+
+    const marco = document.createElement("div");
+    marco.className = "marco";
+
+    const img = document.createElement("img");
+    img.src = r.foto;
+    img.alt = "Recuerdo " + (i + 1);
+    img.loading = "lazy";
+
+    img.onerror = () => {
+        marco.innerHTML = '<span class="foto-error">❀</span>';
+    };
+
+    const texto = document.createElement("span");
+    texto.textContent = r.titulo;
+
+    marco.appendChild(img);
+    b.appendChild(marco);
+    b.appendChild(texto);
+
+    b.onclick = () => {
+
+        if (!img.complete || img.naturalWidth === 0) return;
+
+        $("grande").src = r.foto;
+        $("grande").alt = img.alt;
+
+        $("pie").textContent = r.titulo;
+        $("mensajeFoto").textContent = r.mensaje;
+
+        $("visor").showModal();
+
+        lanzarCorazones(8);
+    };
+
+    $("collage").appendChild(b);
+
+});
+
+
+// ANIMACIÓN AL APARECER EN PANTALLA
+
+const observador = new IntersectionObserver((entradas) => {
+
+    entradas.forEach(entrada => {
+
+        if (entrada.isIntersecting) {
+
+            entrada.target.classList.add("visible");
+
+            observador.unobserve(entrada.target);
+
+        }
+
+    });
+
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".photo").forEach(foto => {
+    observador.observe(foto);
+});
+
+
+// CERRAR VISOR
+
+function cerrarVisor() {
+    $("visor").close();
+}
+
+$("visor").addEventListener("click", e => {
+
+    if (e.target === $("visor")) {
+        cerrarVisor();
+    }
+
+});
+
+
+// PETALOS
+
+function crearPetalo() {
+
+    const p = document.createElement("i");
+
+    p.className = "petalo";
+
+    p.style.left = Math.random() * 100 + "vw";
+
+    p.style.animationDuration =
+        (5 + Math.random() * 6) + "s";
+
+    p.onanimationend = () => p.remove();
+
+    document.body.appendChild(p);
+
+}
+
+
+// CORAZONES
+
+function lanzarCorazones(cantidad = 15) {
+
+    const simbolos = ["💜", "♡", "💕", "💗", "❀"];
+
+    for (let i = 0; i < cantidad; i++) {
+
+        const c = document.createElement("span");
+
+        c.className = "corazon";
+
+        c.textContent =
+            simbolos[Math.floor(Math.random() * simbolos.length)];
+
+        c.style.left = Math.random() * 100 + "vw";
+
+        c.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        c.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        c.style.animationDelay =
+            (Math.random() * 1.5) + "s";
+
+        c.onanimationend = () => c.remove();
+
+        document.body.appendChild(c);
+
+    }
+
+}
+
+
+// MOVIMIENTO AUTOMÁTICO DE PÉTALOS
+
+const movimientoReducido =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!movimientoReducido) {
+
+    setInterval(crearPetalo, 700);
+
+    // Mantener un pequeño grupo de corazones flotando.
+    setInterval(() => lanzarCorazones(1), 2500);
+
+}
+
+
+// ABRIR PORTADA Y DESPLAZARSE A GALERÍA
+
+function irAGaleria() {
+
+    $("galeria").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    lanzarCorazones(20);
+
+}
+
+
+// CONTADOR DE DÍAS
+
+function actualizarContador() {
+
+    const inicio = new Date(FECHA_INICIO + "T00:00:00");
+    const hoy = new Date();
+
+    const hoyDia = new Date(
+        hoy.getFullYear(),
+        hoy.getMonth(),
+        hoy.getDate()
+    );
+
+    const diferencia =
+        hoyDia.getTime() - inicio.getTime();
+
+    const dias = Math.floor(
+        diferencia / (1000 * 60 * 60 * 24)
+    );
+
+    if (isNaN(inicio.getTime())) {
+
+        $("dias").textContent = "—";
+        $("textoDias").textContent = "Revisa la fecha configurada.";
+
+    } else if (dias < 0) {
+
+        $("dias").textContent = "0";
+        $("textoDias").textContent = "La fecha todavía no llega.";
+
+    } else {
+
+        $("dias").textContent =
+            dias.toLocaleString("es-PE");
+
+        $("textoDias").textContent =
+            dias === 1
+            ? "Día desde que comenzó esta historia."
+            : "Días desde que comenzó esta historia.";
+
+    }
+
+}
+
+actualizarContador();
+
+
+// ABRIR Y CERRAR CARTA
+
+$("abrir").onclick = () => {
+
+    const carta = $("carta");
+
+    carta.hidden = !carta.hidden;
+
+    $("abrir").textContent =
+        carta.hidden
+        ? "Abrir mi carta 💌"
+        : "Guardar la carta 💜";
+
+    if (!carta.hidden) {
+
+        lanzarCorazones(20);
+
+        setTimeout(() => {
+
+            carta.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }, 100);
+
+    }
+
+};
+
+
+// FRASES ALEATORIAS
+
+const razones = [
+
+    "Cómo conviertes un día cualquiera en uno bonito. 💜",
+
+    "Tus ocurrencias, incluso las más inesperadas.",
+
+    "Esa sonrisa que puede alegrar un momento.",
+
+    "Que contigo las conversaciones se pasan volando.",
+
+    "Que seas tú, sin tener que aparentar nada.",
+
+    "Los pequeños detalles que te hacen especial.",
+
+    "La manera en que haces que ciertos recuerdos sean únicos."
+
+];
+
+let numeroRazon = 0;
+
+$("otra").onclick = () => {
+
+    $("razon").textContent =
+        razones[numeroRazon % razones.length];
+
+    numeroRazon++;
+
+    $("otra").textContent = "Otro más ✨";
+
+    lanzarCorazones(5);
+
+};
+
+
+// CONFETI
+
+function lanzarConfeti() {
+
+    const colores = [
+        "#c084fc",
+        "#e879f9",
+        "#f9a8d4",
+        "#facc15",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const pieza = document.createElement("span");
+
+        pieza.className = "confeti";
+
+        pieza.textContent =
+            Math.random() > 0.5 ? "✦" : "♥";
+
+        pieza.style.left = Math.random() * 100 + "vw";
+
+        pieza.style.color =
+            colores[Math.floor(Math.random() * colores.length)];
+
+        pieza.style.fontSize =
+            (10 + Math.random() * 15) + "px";
+
+        pieza.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        pieza.onanimationend = () => pieza.remove();
+
+        document.body.appendChild(pieza);
+
+    }
+
+}
+
+
+// SORPRESA
+
+$("sorpresa").onclick = () => {
+
+    const mensaje = $("mensajeSorpresa");
+
+    mensaje.classList.toggle("mostrar");
+
+    const abierto = mensaje.classList.contains("mostrar");
+
+    $("sorpresa").textContent =
+        abierto ? "Cerrar sorpresa 💜" : "Tengo algo para ti 🎁";
+
+    if (abierto) {
+
+        lanzarConfeti();
+
+        lanzarCorazones(25);
+
+        setTimeout(() => {
+
+            mensaje.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }, 100);
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
